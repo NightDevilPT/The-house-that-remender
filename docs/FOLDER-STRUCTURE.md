@@ -85,7 +85,7 @@ the-house-that-remembers/
 ├── .env.crazygames           Only what is different for CrazyGames
 ├── next.config.mjs           Next.js setup: static website
 ├── package.json              Packages and commands
-└── README.md                 Short start guide
+└── README.md                 Start page of the project: controls, setup, credits
 ```
 
 These folders are made by commands and can be deleted at any time:
