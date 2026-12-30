@@ -52,7 +52,7 @@ A first-person horror game in eight chapters that runs in the web browser, on co
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 20.9 or newer.
+You need [Node.js](https://nodejs.org) 22.15 or newer.
 
 ```bash
 git clone https://github.com/NightDevilPT/The-house-that-remender.git
@@ -76,7 +76,7 @@ A build also rewrites `game/version.js` and the packed files in `public/game/`, 
 
 ## Put it online
 
-**Vercel:** import this repository and keep the default settings. Vercel finds Next.js by itself and runs `npm run build`. No environment variables are needed, because the start values are in `.env`. Vercel's free Hobby plan is for non-commercial use only.
+**Vercel:** import this repository and keep the default settings. Vercel finds Next.js by itself and runs `npm run build`. No environment variables are needed, because the game has its own start values. Vercel's free Hobby plan is for non-commercial use only.
 
 **Another website:** run `npm run build` and upload everything in `out/`.
 
@@ -84,7 +84,7 @@ A build also rewrites `game/version.js` and the packed files in `public/game/`, 
 
 ## Settings in .env
 
-`.env` holds the start values of the game. Change a line and build again. What a player chooses in Settings wins over these values. The most useful ones:
+The game works without a `.env` file. To change its start values, copy `.env.example` to `.env`, change a line there and build again. `.env` stays on your computer and is not on GitHub. On Vercel, add the same names under Environment Variables. What a player chooses in Settings wins over these values. The most useful ones:
 
 | Name | Values |
 |---|---|

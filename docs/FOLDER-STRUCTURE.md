@@ -74,6 +74,8 @@ the-house-that-remembers/
 ├── scripts/                  Checks and builds
 │   ├── check.mjs             Finds mistakes, and voices without a text
 │   ├── voices.mjs            Packs the recordings, one file for each chapter
+│   ├── env.mjs               Reads .env when there is one, and sets the CrazyGames build
+│   ├── build.mjs             Runs the Next.js build for CrazyGames
 │   ├── files.mjs             Packs the models into files.js
 │   └── crazygames.mjs        Makes the folder for CrazyGames
 ├── tests/                    A robot that plays the game
@@ -81,8 +83,7 @@ the-house-that-remembers/
 │   └── plan-*.cjs            One plan for each chapter and each special case
 ├── tools/                    How the models and surfaces were made (only tools/voice/, the recordings, is needed to build)
 ├── docs/                     Story, knowledge graph, developer details, rules, and this file. Start with docs/README.md
-├── .env                      Start values: colours, sound, voices, scares
-├── .env.crazygames           Only what is different for CrazyGames
+├── .env.example              Start values: colours, sound, voices, scares. Copy it to .env to change them. .env is not on GitHub
 ├── next.config.mjs           Next.js setup: static website
 ├── package.json              Packages and commands
 └── README.md                 Start page of the project: controls, setup, credits
@@ -112,7 +113,7 @@ These folders are made by commands and can be deleted at any time:
 | Story, goals, clues, texts of a chapter | `game/chapters/<number>.js` |
 | A voice | The sound file in `tools/voice/`, and its text and length in `tools/voice/lines.json`. The text in the chapter must be the same |
 | Speed of the ghost, running time, how long the photo burns | `game/config.js` |
-| Start colours, sound, voices | `.env` |
+| Start colours, sound, voices | `.env`, a copy of `.env.example` |
 | A room or a piece of furniture | `game/villa.js`, `rooms.js`, `upstairs.js`, `childroom.js` |
 | Look of menu and buttons | `app/globals.css` |
 | A sound | `game/sound.js` |

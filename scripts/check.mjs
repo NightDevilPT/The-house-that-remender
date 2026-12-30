@@ -1,4 +1,5 @@
 // Looks for mistakes before a build: npm run check. It says what is wrong in plain words and stops the build.
+import './env.mjs';
 import { voices } from './voices.mjs';
 import { registerHooks } from 'node:module';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';

@@ -4,9 +4,9 @@
   "description": "",
   "scripts": {
     "dev": "next dev",
-    "check": "node --env-file=.env scripts/check.mjs",
-    "build": "node --env-file=.env scripts/check.mjs && node scripts/files.mjs && next build",
-    "build:crazygames": "node --env-file=.env --env-file=.env.crazygames scripts/check.mjs --crazygames && node scripts/files.mjs && node --env-file=.env --env-file=.env.crazygames node_modules/next/dist/bin/next build && node scripts/crazygames.mjs --small"
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/check.mjs && node scripts/files.mjs && next build",
+    "build:crazygames": "node scripts/check.mjs --crazygames && node scripts/files.mjs && node scripts/build.mjs --crazygames && node scripts/crazygames.mjs --small"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

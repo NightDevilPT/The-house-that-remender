@@ -2,4 +2,8 @@ node_modules/
 .next/
 out/
 dist-crazygames/
-.env.local
+
+# Settings of one computer. Only the example goes to GitHub
+.env
+.env.*
+!.env.example
