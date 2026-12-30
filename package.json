@@ -1,0 +1,22 @@
+{
+  "name": "the-house-that-remembers",
+  "version": "0.1.0",
+  "description": "",
+  "scripts": {
+    "dev": "next dev",
+    "check": "node --env-file=.env scripts/check.mjs",
+    "build": "node --env-file=.env scripts/check.mjs && node scripts/files.mjs && next build",
+    "build:crazygames": "node --env-file=.env --env-file=.env.crazygames scripts/check.mjs --crazygames && node scripts/files.mjs && node --env-file=.env --env-file=.env.crazygames node_modules/next/dist/bin/next build && node scripts/crazygames.mjs --small"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.186.1"
+  },
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Pawan Tadagi (https://github.com/NightDevilPT)",
+  "private": true
+}

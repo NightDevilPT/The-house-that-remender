@@ -1,0 +1,11 @@
+// From chapter 3 on he looks round the edge of an open door while he is away, does nothing, and slides back when he is seen
+module.exports = async ({ p, shot, need }) => {
+  const ev = (f, a) => p.evaluate(f, a), places = [[0, 0, 5.2], [0, 0, -3], [0, 3.5, -2.5], [4.4, 0, 4.2]], seen = {};
+  for (const n of [2, 3, 5]) for (const [i, at] of places.entries()) for (const turn of n === 3 ? [0, 1] : [0]) {
+    const r = await ev(([n, at, turn]) => { game.begin(n, false); const s = game.state; for (let i = 0; i < 20; i++) { game.frame(1 / 30); if (game.scene === 'paper') game.resume(); } if (game.scene === 'cut') return 'cut'; for (const d of game.view.doors) if (!d.id.startsWith('main')) { d.lock = ''; d.k = d.goal = 1; } [s.x, s.y, s.z] = at; s.yaw = turn * Math.PI; s.quiet = 0; s.lastScare = -99; game.g.hunter.map(); game.g.hunter.wake(500); s.hunt.met = 1;
+      for (let i = 0; i < 30 * 14; i++) { [s.x, s.y, s.z] = at; s.fear = 0; s.line = null; s.stuck = 0; game.frame(1 / 30); if (s.figure && s.figure.mode === 'peek') { const f = s.figure, r = game.view.body().root; r.position.set(f.x, f.y, f.z); r.rotation.y = f.turn; for (let j = 0; j < 14; j++) game.view.body().draw(s.t + j / 30, 1 / 30, 'peek', 0, null, 0.4, 0, f); const h = game.view.body().bone.head.getWorldPosition(game.view.cam.position.clone()); s.yaw = Math.atan2(-(h.x - s.x), -(h.z - s.z)); s.pitch = 0.1; game.frame(1 / 30); return [f.x, f.z, f.turn, f.side, 'head', h.x, h.y, h.z].map(v => v.toFixed ? v.toFixed(2) : v).join(' '); } } return 'none'; }, [n, at, turn]);
+    console.log(n, i, turn, r); if (n === 2) { need(r === 'none' || r === 'cut' ? '' : r, 'chapter 2 has no peeking'); continue; } if (r === 'none' || r === 'cut') continue; seen[n] = 1; await ev(() => { game.view.cam.fov = 68; }); await shot(`${n}-${i}-${turn}`);
+    const after = await ev(() => { const s = game.state; let k = 0; while (s.figure && k++ < 420) { s.fear = 0; game.frame(1 / 30); } return s.figure ? 'still there' : s.grab ? 'grabbed' : k; }); need(typeof after === 'number' ? '' : after, 'slides back'); console.log('gone after', (after / 30).toFixed(1));
+  }
+  need(seen[3] && seen[5] ? '' : JSON.stringify(seen), 'he peeks in chapter 3 and 5');
+};
